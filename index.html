@@ -382,6 +382,72 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
   .swap span{transform:none;opacity:0}.swap span:first-child{opacity:1}
   html{scroll-behavior:auto}
 }
+/* responsif bagian CTA bawah */
+.btn.lg.cdmain{--h:70px;gap:6px}
+.cdmain .cm-bot{padding:3px 12px}
+@media(max-width:640px){
+  .box .price.in-box{flex-wrap:nowrap;align-items:baseline;gap:10px}
+  .box .price.in-box b{font-size:clamp(32px,11vw,46px)}
+  .box .price.in-box .was{font-size:15px;white-space:nowrap}
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pick button{padding:12px 8px;font-size:13.5px;line-height:1.2;text-align:center;white-space:normal}
+  .pick button[aria-pressed=true]{transform:none}
+  .num{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px}
+  .num>span{grid-column:1/-1;font-size:13px}
+  .num b{font-size:clamp(15px,4.6vw,17px);white-space:nowrap}
+  .copy{justify-self:end}
+}
+@media(max-width:360px){
+  .pick button{font-size:13px;padding:11px 6px}
+  .cdmain .cm-top{font-size:16px}
+  .cdmain .cm-l{font-size:8px;letter-spacing:.04em}
+  .cdmain .cm-bot{gap:5px;padding:3px 8px}
+  .cdmain .cm-bot b{font-size:13px}
+}
+.copy{white-space:nowrap}
+@media(max-width:360px){
+  .num{gap:6px 8px}
+  .num b{font-size:14px;letter-spacing:0}
+  .copy{font-size:12px;padding:6px 10px}
+}
+@media(max-width:440px){.nav{gap:10px}.nav .brand{font-size:14px;gap:8px;white-space:nowrap;min-width:0}.nav .brand img{width:34px;height:34px;flex:none}}
+@media(max-width:380px){.nav .brand{font-size:0;gap:0}}
+/* penghitung pengunjung */
+.vis{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line)}
+.vis[hidden]{display:none}
+.vis svg{width:16px;height:16px;flex:none}
+.vis b{color:var(--fg);font-variant-numeric:tabular-nums;font-weight:800}
+.vis-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:visdot 1.8s ease-out infinite}
+@keyframes visdot{to{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+@media(prefers-reduced-motion:reduce){.vis-dot{animation:none}}
+/* statistik pengunjung */
+.stats{padding-top:0}
+.scard{border-radius:28px;padding:clamp(20px,4vw,36px);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.s-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 28px}
+.s-k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.s-total{display:flex;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap}
+.s-total b{font-family:var(--display);font-weight:800;font-size:clamp(38px,7vw,60px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.s-total span{color:var(--muted);font-weight:600;font-size:15px}
+.s-mini{display:flex;gap:10px}
+.s-mini>div{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:16px;background:var(--bg2);min-width:92px}
+.s-mini b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.s-mini span{font-size:12px;color:var(--muted);font-weight:600}
+.s-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,2vw,16px);margin-top:26px}
+.s-col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.s-v{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;min-height:1.2em}
+.s-track{width:100%;height:clamp(110px,22vw,160px);display:flex;align-items:flex-end;justify-content:center}
+.s-bar{width:min(100%,56px);height:0;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,var(--sw3),var(--sw2));transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.s-bar.z{opacity:.28}
+.s-col.now .s-bar{background:linear-gradient(180deg,#ff6a2b,#e11d48)}
+.s-d{font-size:12px;font-weight:700;color:var(--muted);text-align:center;line-height:1.25}
+.s-col.now .s-d{color:var(--fg)}
+.s-note{margin-top:20px;font-size:12.5px;color:var(--muted)}
+@media(max-width:480px){.s-mini{width:100%}.s-mini>div{flex:1;min-width:0}.s-bar{border-radius:9px 9px 5px 5px}}
+@media(prefers-reduced-motion:reduce){.s-bar{transition:none}}
+.pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill.vis-top{color:var(--muted);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.pill.vis-top[hidden]{display:none}
+.pill.vis-top b{color:var(--fg);font-weight:800;font-variant-numeric:tabular-nums}
 </style>
 
 <div id="bar"></div>
@@ -412,7 +478,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="rise"><span class="pill"><span class="dot"></span>Terima pesanan website</span></div>
+      <div class="rise pills"><span class="pill"><span class="dot"></span>Terima pesanan website</span><span class="pill vis-top" data-vp hidden><i class="vis-dot"></i><span><b data-vn>0</b> pengunjung</span></span></div>
       <h1 class="rise">
         <span class="l">Website kece buat</span>
         <span class="l"><span class="swap" id="swap" aria-live="off"><span class="on">produk kamu</span><span>UMKM kamu</span><span>personal brand</span><span>ide gokil kamu</span></span></span>
@@ -469,6 +535,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
 <section class="final" id="pesan">
   <div class="wrap">
     <div class="box rv">
+      <div class="vis" id="vis" data-vp hidden><i class="vis-dot"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span><b id="visN" data-vn>0</b> pengunjung</span></div>
       <h2>Mau website? Chat sekarang.</h2>
       <p>Pilih jenis, klik tombol. Pesan sudah terisi otomatis.</p>
       <div class="price in-box"><span class="was">Rp89.000</span><b>Rp47.000</b></div>
@@ -483,6 +550,18 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
         <span class="cm-bot" role="timer" aria-label="Diskon berakhir dalam"><span class="cm-l">Diskon berakhir dalam</span><b><span data-h>11</span>:<span data-m>33</span>:<span class="sc" data-s>33</span></b></span>
       </a>
       <div class="num"><span>WhatsApp</span><b id="numTxt">+62 823-1315-3539</b><button class="copy" id="copy" type="button">Salin nomor</button></div>
+    </div>
+  </div>
+</section>
+<section class="stats" id="statistik" hidden>
+  <div class="wrap">
+    <div class="scard rv">
+      <div class="s-head">
+        <div class="s-main"><span class="s-k">Statistik pengunjung</span><div class="s-total"><b id="sTotal">0</b><span>total pengunjung</span></div></div>
+        <div class="s-mini"><div><b id="sToday">0</b><span>hari ini</span></div><div><b id="sWeek">0</b><span>7 hari terakhir</span></div></div>
+      </div>
+      <div class="s-chart" id="sChart" role="img" aria-label="Grafik pengunjung baru 7 hari terakhir"></div>
+      <p class="s-note">Pengunjung baru per hari. Satu perangkat dihitung sekali. Zona waktu WIB.</p>
     </div>
   </div>
 </section>
@@ -530,6 +609,75 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
       });
     }
     tick(); setInterval(tick,250);
+  })();
+
+    /* Penghitung pengunjung + grafik 7 hari. Hanya perangkat baru yang menambah hitungan. */
+  (function(){
+    var NS='websitekecil-studio', KEY='visitors', API='https://abacus.jasoncameron.dev/', FLAG='wk-counted';
+    var BASE=0; /* isi dengan angka pengunjung lama jika Anda punya datanya (mis. dari Cloudflare/GA) */
+    var pills=[].slice.call(document.querySelectorAll('[data-vp]')), pns=[].slice.call(document.querySelectorAll('[data-vn]')), sec=document.getElementById('statistik');
+    if(!pns.length)return;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function fmt(v){return Math.round(v).toLocaleString('id-ID')}
+    function p2(n){return n<10?'0'+n:''+n}
+    function seen(){
+      try{if(localStorage.getItem(FLAG))return true}catch(e){}
+      return document.cookie.indexOf(FLAG+'=1')>-1;
+    }
+    function mark(){
+      try{localStorage.setItem(FLAG,'1')}catch(e){}
+      try{document.cookie=FLAG+'=1;max-age=63072000;path=/;SameSite=Lax'}catch(e){}
+    }
+    function countUp(el,n){
+      if(reduce||n<2){el.textContent=fmt(n);return}
+      var t0=performance.now(),D=900;
+      (function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(n*e);if(k<1)requestAnimationFrame(f)})(t0);
+    }
+    function day(i){return new Date(Date.now()+7*36e5-i*864e5)}   /* tanggal WIB */
+    function dayKey(i){var t=day(i);return 'd-'+t.getUTCFullYear()+'-'+p2(t.getUTCMonth()+1)+'-'+p2(t.getUTCDate())}
+    function api(op,key){
+      var c=window.AbortController?new AbortController():null, to=setTimeout(function(){c&&c.abort()},7000);
+      return fetch(API+op+'/'+NS+'/'+key,{signal:c?c.signal:undefined}).then(function(r){
+        clearTimeout(to); if(r.status===404)return {value:0}; if(!r.ok)throw 0; return r.json();
+      },function(e){clearTimeout(to);throw e});
+    }
+    var total=0;
+    function showTotal(n){
+      n=Number(n); if(!isFinite(n)||n<0)return;
+      total=n+BASE; pills.forEach(function(p){p.hidden=false}); pns.forEach(function(el){countUp(el,total)});
+    }
+    function loadChart(){
+      if(!sec)return;
+      var days=[],i;
+      for(i=6;i>=0;i--)days.push(i);
+      Promise.all(days.map(function(k){return api('get',dayKey(k)).then(function(r){return Number(r.value)||0},function(){return null})}))
+      .then(function(vals){
+        if(vals.every(function(v){return v===null}))return;
+        var max=Math.max.apply(null,vals.map(function(v){return v||0}).concat([1])), names=['Min','Sen','Sel','Rab','Kam','Jum','Sab'], html='', sum=0;
+        vals.forEach(function(v,idx){
+          var t=day(days[idx]), v0=v||0; sum+=v0;
+          html+='<div class="s-col'+(days[idx]===0?' now':'')+'"><span class="s-v">'+(v===null?'–':fmt(v0))+'</span>'
+              +'<div class="s-track"><div class="s-bar'+(v0===0?' z':'')+'" data-h="'+Math.max(3,v0/max*100)+'"></div></div>'
+              +'<span class="s-d">'+names[t.getUTCDay()]+'<br>'+t.getUTCDate()+'</span></div>';
+        });
+        document.getElementById('sChart').innerHTML=html;
+        document.getElementById('sTotal').textContent=fmt(total);
+        document.getElementById('sToday').textContent=fmt(vals[vals.length-1]||0);
+        document.getElementById('sWeek').textContent=fmt(sum);
+        sec.hidden=false;
+        requestAnimationFrame(function(){requestAnimationFrame(function(){
+          [].forEach.call(sec.querySelectorAll('.s-bar'),function(b){b.style.height=b.getAttribute('data-h')+'%'});
+        })});
+      });
+    }
+    var isLocal=location.protocol==='file:'||/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
+    var isNew=!seen()&&!isLocal;
+    var dh=isNew?api('hit',dayKey(0)).catch(function(){}):null;
+    api(isNew?'hit':'get',KEY).then(function(d){
+      if(isNew)mark();
+      showTotal(d.value);
+      return dh;
+    }).then(loadChart).catch(function(){});
   })();
 
   /* WhatsApp links */
