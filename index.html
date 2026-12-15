@@ -88,6 +88,46 @@ header.stuck{border-color:var(--line)}
 .tg:hover{box-shadow:inset 0 0 0 1px var(--blue-hi);transform:rotate(20deg)}
 .tg svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tg .sun{display:var(--sun-d)}.tg .moon{display:var(--moon-d)}
+
+/* countdown di tombol navbar */
+.btn.cdbtn{background:linear-gradient(135deg,#ff6a2b,#e11d48);--glow:rgba(255,90,40,.6);gap:12px;animation:cdwiggle 5s ease-in-out infinite}
+.btn.cdbtn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;animation:cdring 1.8s ease-out infinite}
+.cdbtn .cd{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;padding:4px 11px 4px 9px;border-radius:99px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.cdbtn .cd-sep{display:none}
+.cdbtn .cd-ic{width:15px!important;height:15px!important;animation:cdtilt 1s ease-in-out infinite;transform-origin:50% 60%}
+.cdbtn .cd b{display:inline-flex;font-weight:800;letter-spacing:.02em;font-size:13px}
+.cdbtn .cd .sc{display:inline-block;min-width:1.2em;text-align:left;}
+.cdbtn .cd .sc.pop{animation:cdtick .6s ease-out}
+.cdbtn .cd-w{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;line-height:1}
+.cdbtn .cd-l{font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.88;white-space:nowrap}
+.cdbtn .cd-l .l2{display:none}
+@media(max-width:540px){.cdbtn .cd-l .l1{display:none}.cdbtn .cd-l .l2{display:inline}}
+.cdbtn.hot .cd{background:rgba(0,0,0,.4);animation:cdblink 1s steps(2,jump-none) infinite}
+.cdbtn.hot::before{animation-duration:1s}
+@keyframes cdring{0%{box-shadow:0 0 0 0 rgba(255,90,40,.7)}80%,100%{box-shadow:0 0 0 16px rgba(255,90,40,0)}}
+@keyframes cdtick{0%{transform:translateY(-35%) scale(1.25);opacity:.4;color:#fff3b0}35%{transform:none;opacity:1}100%{color:inherit}}
+@keyframes cdtilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes cdwiggle{0%,86%,100%{transform:none}89%{transform:rotate(-2.5deg) scale(1.05)}92%{transform:rotate(2.5deg) scale(1.05)}95%{transform:rotate(-1.5deg)}98%{transform:rotate(1deg)}}
+@keyframes cdblink{50%{background:rgba(255,255,255,.22)}}
+@media(max-width:420px){.cdbtn .cd-ic{display:none}.cdbtn .cd{padding:3px 8px;margin-right:-6px}.cdbtn .cd b{font-size:12px}.btn.cdbtn{gap:8px}}
+@media(prefers-reduced-motion:reduce){.btn.cdbtn,.btn.cdbtn::before,.cdbtn .cd-ic,.cdbtn .cd .sc.pop,.cdbtn.hot .cd{animation:none!important}}
+.nav .btn.sm.cdbtn{padding:0 15px;justify-content:center}
+@media(max-width:640px){.nav .btn.sm.cdbtn{padding:0 11px}}
+@media(max-width:420px){.nav .btn.sm.cdbtn{padding:0 13px}}
+@media(max-width:360px){.nav .btn.sm.cdbtn{padding:0 8px}}
+.cdbtn .cd-t{text-align:center}
+/* countdown di tombol bawah */
+.btn.cdmain{flex-direction:column;gap:5px;line-height:1;background:linear-gradient(135deg,#ff6a2b,#e11d48);--glow:rgba(255,90,40,.6)}
+.cdmain .cm-top{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.cdmain .cm-bot{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-variant-numeric:tabular-nums;padding:3px 12px;border-radius:99px;background:rgba(0,0,0,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.cdmain .cm-l{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9;white-space:nowrap}
+.cdmain .cm-bot b{display:inline-flex;font-size:14px;font-weight:800;letter-spacing:.02em}
+.cdmain .sc{display:inline-block;min-width:1.2em;text-align:left}
+.cdmain .sc.pop{animation:cdtick .6s ease-out}
+.btn.cdmain.ping::before,.btn.cdmain.ping::after{animation-name:cdring}
+.cdmain.hot .cm-bot{background:rgba(0,0,0,.4);animation:cdblink 1s steps(2,jump-none) infinite}
+@media(max-width:420px){.cdmain .cm-l{font-size:8.5px;letter-spacing:.05em}.cdmain .cm-bot{gap:6px;padding:3px 10px}}
+@media(prefers-reduced-motion:reduce){.cdmain .sc.pop,.cdmain.hot .cm-bot{animation:none!important}}
 /* buttons */
 .btn{--h:52px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#2a72ff,#1450e6);isolation:isolate;overflow:hidden;box-shadow:0 10px 34px -10px var(--glow),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;white-space:nowrap}
 .btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 3.2s ease-in-out infinite}
@@ -362,7 +402,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>
-      <a class="btn sm" data-wa target="_blank" rel="noopener" href="https://wa.me/6282313153539"><span>Pesan<span class="x"> sekarang</span></span></a>
+      <a class="btn sm cdbtn" data-wa target="_blank" rel="noopener" href="https://wa.me/6282313153539"><span class="cd-t">Pesan<span class="x"> sekarang</span></span><span class="cd" role="timer" aria-label="Diskon habis dalam"><i class="cd-sep"></i><svg class="cd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span class="cd-w"><em class="cd-l"><span class="l1">Diskon berakhir dalam</span><span class="l2">Sisa waktu</span></em><b><span data-h>11</span>:<span data-m>33</span>:<span class="sc" data-s>33</span></b></span></span></a>
     </div>
   </div>
 </header>
@@ -438,9 +478,9 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
         <button type="button" aria-pressed="false" data-type="Personal Branding">Personal Branding</button>
         <button type="button" aria-pressed="false" data-type="Web Request">Web Request</button>
       </div>
-      <a class="btn lg ping mag" id="waMain" data-wa target="_blank" rel="noopener" href="https://wa.me/6282313153539">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-        Pesan sekarang
+      <a class="btn lg ping mag cdmain" id="waMain" data-wa target="_blank" rel="noopener" href="https://wa.me/6282313153539">
+        <span class="cm-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Pesan sekarang</span>
+        <span class="cm-bot" role="timer" aria-label="Diskon berakhir dalam"><span class="cm-l">Diskon berakhir dalam</span><b><span data-h>11</span>:<span data-m>33</span>:<span class="sc" data-s>33</span></b></span>
       </a>
       <div class="num"><span>WhatsApp</span><b id="numTxt">+62 823-1315-3539</b><button class="copy" id="copy" type="button">Salin nomor</button></div>
     </div>
@@ -473,6 +513,24 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
   document.documentElement.classList.add('js');
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  
+    /* Countdown diskon: siklus 11:33:33, mulai 15 Des 2026 00:00, ulang otomatis */
+  (function(){
+    var DUR=(11*3600+33*60+33)*1000, START=new Date(2026,11,15,0,0,0).getTime();
+    var roots=$$('.cdbtn,.cdmain').map(function(r){return {r:r,h:$('[data-h]',r),m:$('[data-m]',r),s:$('[data-s]',r)}});
+    if(!roots.length)return;
+    function p(n){return n<10?'0'+n:''+n}
+    function tick(){
+      var el=Date.now()-START, left=el<0?DUR:DUR-(el%DUR), t=Math.ceil(left/1000), ns=p(t%60);
+      roots.forEach(function(o){
+        o.h.textContent=p(Math.floor(t/3600)); o.m.textContent=p(Math.floor(t%3600/60));
+        if(ns!==o.s.textContent){o.s.textContent=ns; o.s.classList.remove('pop'); void o.s.offsetWidth; o.s.classList.add('pop')}
+        o.r.classList.toggle('hot',t<3600);
+      });
+    }
+    tick(); setInterval(tick,250);
+  })();
 
   /* WhatsApp links */
   function waLink(){
