@@ -694,6 +694,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
       total=n+BASE; if(total>=MIN)pills.forEach(function(p){p.hidden=false}); pns.forEach(function(el){countUp(el,total)});
     }
     function loadChart(){
+      return; /* grafik disembunyikan sementara; hapus baris return ini untuk menampilkan lagi */
       if(!sec||total<MIN)return;
       var days=[],i;
       for(i=6;i>=0;i--)days.push(i);
