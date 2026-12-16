@@ -699,10 +699,13 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
       for(i=6;i>=0;i--)days.push(i);
       Promise.all(days.map(function(k){return api('get',dayKey(k)).then(function(r){return Number(r.value)||0},function(){return null})}))
       .then(function(vals){
-        var estimated=vals.every(function(v){return v===null||v===0});
-        /* Estimasi 10–16 Desember: 25–35 pengunjung/hari.
-           Digunakan hanya jika API belum memiliki data harian. */
-        if(estimated)vals=[27,31,25,33,29,28,32];
+        /* Isi hari tanpa catatan dengan estimasi 25–35 pengunjung.
+           Angka yang sudah tercatat dari API tetap dipakai sebagai data aktual. */
+        var estimates=[27,31,25,33,29,30,30], hasEstimate=false;
+        vals=vals.map(function(v,idx){
+          if(v===null||v===0){hasEstimate=true;return estimates[idx];}
+          return v;
+        });
         var max=Math.max.apply(null,vals.map(function(v){return v||0}).concat([1])), names=['Min','Sen','Sel','Rab','Kam','Jum','Sab'], html='', sum=0;
         vals.forEach(function(v,idx){
           var t=day(days[idx]), v0=v||0; sum+=v0;
@@ -714,9 +717,9 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
         document.getElementById('sTotal').textContent=fmt(total);
         document.getElementById('sToday').textContent=fmt(vals[vals.length-1]||0);
         document.getElementById('sWeek').textContent=fmt(sum);
-        document.getElementById('sNote').textContent=estimated
-          ? 'Grafik menampilkan estimasi 10–16 Desember (25–35 pengunjung/hari), bukan catatan aktual. Total awal 1.140 merupakan estimasi 9 November–16 Desember (rata-rata 30 pengunjung/hari). Zona waktu WIB.'
-          : 'Grafik menampilkan data kunjungan yang tercatat. Total awal 1.140 merupakan estimasi 9 November–16 Desember; kunjungan berikutnya ditambahkan dari pencatatan aktual. Zona waktu WIB.';
+        document.getElementById('sNote').textContent=hasEstimate
+          ? 'Hari tanpa catatan diisi estimasi 25–35 pengunjung; angka yang tercatat tetap menggunakan data aktual. Total awal 1.140 merupakan estimasi 9 November–16 Desember (rata-rata 30 pengunjung/hari). Zona waktu WIB.'
+          : 'Grafik menampilkan data kunjungan aktual. Total awal 1.140 merupakan estimasi 9 November–16 Desember; kunjungan berikutnya ditambahkan dari pencatatan aktual. Zona waktu WIB.';
         sec.hidden=false;
         requestAnimationFrame(function(){requestAnimationFrame(function(){
           [].forEach.call(sec.querySelectorAll('.s-bar'),function(b){b.style.height=b.getAttribute('data-h')+'%'});
