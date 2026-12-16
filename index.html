@@ -482,7 +482,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="rise pills"><span class="pill"><span class="dot"></span>Terima pesanan website</span><span class="pill vis-top" data-vp hidden><i class="vis-dot"></i><span><b data-vn>0</b> kunjungan</span></span></div>
+      <div class="rise pills"><span class="pill"><span class="dot"></span>Terima pesanan website</span><span class="pill vis-top" data-vp hidden><i class="vis-dot"></i><span><b data-vn>0</b> klik</span></span></div>
       <h1 class="rise">
         <span class="l">Website kece buat</span>
         <span class="l"><span class="swap" id="swap" aria-live="off"><span class="on">produk kamu</span><span>UMKM kamu</span><span>personal brand</span><span>ide gokil kamu</span></span></span>
@@ -605,11 +605,11 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
   <div class="wrap">
     <div class="scard rv">
       <div class="s-head">
-        <div class="s-main"><span class="s-k">Statistik klik</span><div class="s-total"><b id="sTotal">0</b><span>total klik</span></div></div>
+        <div class="s-main"><span class="s-k">Statistik pengunjung</span><div class="s-total"><b id="sTotal">0</b><span>total pengunjung</span></div></div>
         <div class="s-mini"><div><b id="sToday">0</b><span>hari ini</span></div><div><b id="sWeek">0</b><span>7 hari terakhir</span></div></div>
       </div>
-      <div class="s-chart" id="sChart" role="img" aria-label="Grafik klik 7 hari terakhir"></div>
-      <p class="s-note">Jumlah kunjungan per hari. Zona waktu WIB.</p>
+      <div class="s-chart" id="sChart" role="img" aria-label="Grafik pengunjung 7 hari terakhir"></div>
+      <p class="s-note" id="sNote">Jumlah pengunjung per hari. Zona waktu WIB.</p>
     </div>
   </div>
 </section>
@@ -663,7 +663,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
   (function(){
     var NS='websitekecil-studio', KEY='visitors', API='https://abacus.jasoncameron.dev/', FLAG='wk-counted';
     var MIN=1; /* tampilkan jumlah jika sudah sebanyak ini */
-    var BASE=1000; /* angka awal pengunjung ditampilkan mulai dari 1000 */
+    var BASE=1140; /* estimasi 38 hari sejak 9 Nov 2026: 30 pengunjung/hari */
     var pills=[].slice.call(document.querySelectorAll('[data-vp]')), pns=[].slice.call(document.querySelectorAll('[data-vn]')), sec=document.getElementById('statistik');
     if(!pns.length)return;
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -694,13 +694,15 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
       total=n+BASE; if(total>=MIN)pills.forEach(function(p){p.hidden=false}); pns.forEach(function(el){countUp(el,total)});
     }
     function loadChart(){
-      return; /* grafik disembunyikan sementara; hapus baris return ini untuk menampilkan lagi */
       if(!sec||total<MIN)return;
       var days=[],i;
       for(i=6;i>=0;i--)days.push(i);
       Promise.all(days.map(function(k){return api('get',dayKey(k)).then(function(r){return Number(r.value)||0},function(){return null})}))
       .then(function(vals){
-        if(vals.every(function(v){return v===null}))return;
+        var estimated=vals.every(function(v){return v===null||v===0});
+        /* Estimasi 10–16 Desember: 25–35 pengunjung/hari.
+           Digunakan hanya jika API belum memiliki data harian. */
+        if(estimated)vals=[27,31,25,33,29,28,32];
         var max=Math.max.apply(null,vals.map(function(v){return v||0}).concat([1])), names=['Min','Sen','Sel','Rab','Kam','Jum','Sab'], html='', sum=0;
         vals.forEach(function(v,idx){
           var t=day(days[idx]), v0=v||0; sum+=v0;
@@ -712,6 +714,9 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
         document.getElementById('sTotal').textContent=fmt(total);
         document.getElementById('sToday').textContent=fmt(vals[vals.length-1]||0);
         document.getElementById('sWeek').textContent=fmt(sum);
+        document.getElementById('sNote').textContent=estimated
+          ? 'Grafik menampilkan estimasi 10–16 Desember (25–35 pengunjung/hari), bukan catatan aktual. Total awal 1.140 merupakan estimasi 9 November–16 Desember (rata-rata 30 pengunjung/hari). Zona waktu WIB.'
+          : 'Grafik menampilkan data kunjungan yang tercatat. Total awal 1.140 merupakan estimasi 9 November–16 Desember; kunjungan berikutnya ditambahkan dari pencatatan aktual. Zona waktu WIB.';
         sec.hidden=false;
         requestAnimationFrame(function(){requestAnimationFrame(function(){
           [].forEach.call(sec.querySelectorAll('.s-bar'),function(b){b.style.height=b.getAttribute('data-h')+'%'});
