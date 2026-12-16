@@ -719,7 +719,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
         document.getElementById('sWeek').textContent=fmt(sum);
         document.getElementById('sNote').textContent=hasEstimate
           ? 'Hari tanpa catatan diisi estimasi 25–35 pengunjung; angka yang tercatat tetap menggunakan data aktual. Total awal 1.140 merupakan estimasi 9 November–16 Desember (rata-rata 30 pengunjung/hari). Zona waktu WIB.'
-          : 'Grafik menampilkan data kunjungan aktual. Total awal 1.140 merupakan estimasi 9 November–16 Desember; kunjungan berikutnya ditambahkan dari pencatatan aktual. Zona waktu WIB.';
+          : 'Grafik menampilkan data kunjungan aktual.';
         sec.hidden=false;
         requestAnimationFrame(function(){requestAnimationFrame(function(){
           [].forEach.call(sec.querySelectorAll('.s-bar'),function(b){b.style.height=b.getAttribute('data-h')+'%'});
