@@ -482,7 +482,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="rise pills"><span class="pill"><span class="dot"></span>Terima pesanan website</span><span class="pill vis-top" data-vp hidden><i class="vis-dot"></i><span><b data-vn>0</b> pengunjung</span></span></div>
+      <div class="rise pills"><span class="pill"><span class="dot"></span>Terima pesanan website</span><span class="pill vis-top" data-vp hidden><i class="vis-dot"></i><span><b data-vn>0</b> klik</span></span></div>
       <h1 class="rise">
         <span class="l">Website kece buat</span>
         <span class="l"><span class="swap" id="swap" aria-live="off"><span class="on">produk kamu</span><span>UMKM kamu</span><span>personal brand</span><span>ide gokil kamu</span></span></span>
@@ -605,11 +605,11 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
   <div class="wrap">
     <div class="scard rv">
       <div class="s-head">
-        <div class="s-main"><span class="s-k">Statistik pengunjung</span><div class="s-total"><b id="sTotal">0</b><span>total pengunjung</span></div></div>
+        <div class="s-main"><span class="s-k">Statistik klik</span><div class="s-total"><b id="sTotal">0</b><span>total klik</span></div></div>
         <div class="s-mini"><div><b id="sToday">0</b><span>hari ini</span></div><div><b id="sWeek">0</b><span>7 hari terakhir</span></div></div>
       </div>
-      <div class="s-chart" id="sChart" role="img" aria-label="Grafik pengunjung baru 7 hari terakhir"></div>
-      <p class="s-note">Pengunjung baru per hari. Satu perangkat dihitung sekali. Zona waktu WIB.</p>
+      <div class="s-chart" id="sChart" role="img" aria-label="Grafik klik 7 hari terakhir"></div>
+      <p class="s-note">Jumlah kunjungan per hari. Zona waktu WIB.</p>
     </div>
   </div>
 </section>
@@ -659,10 +659,10 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
     tick(); setInterval(tick,250);
   })();
 
-    /* Penghitung pengunjung + grafik 7 hari. Hanya perangkat baru yang menambah hitungan. */
+    /* Penghitung pengunjung + grafik 7 hari. Setiap kunjungan dihitung; muat ulang di tab yang sama tidak dihitung lagi. */
   (function(){
     var NS='websitekecil-studio', KEY='visitors', API='https://abacus.jasoncameron.dev/', FLAG='wk-counted';
-    var MIN=100; /* tampilkan jumlah pengunjung hanya jika sudah sebanyak ini */
+    var MIN=1; /* tampilkan jumlah jika sudah sebanyak ini */
     var BASE=0; /* isi dengan angka pengunjung lama jika Anda punya datanya (mis. dari Cloudflare/GA) */
     var pills=[].slice.call(document.querySelectorAll('[data-vp]')), pns=[].slice.call(document.querySelectorAll('[data-vn]')), sec=document.getElementById('statistik');
     if(!pns.length)return;
@@ -670,12 +670,10 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
     function fmt(v){return Math.round(v).toLocaleString('id-ID')}
     function p2(n){return n<10?'0'+n:''+n}
     function seen(){
-      try{if(localStorage.getItem(FLAG))return true}catch(e){}
-      return document.cookie.indexOf(FLAG+'=1')>-1;
+      try{return !!sessionStorage.getItem(FLAG)}catch(e){return false}
     }
     function mark(){
-      try{localStorage.setItem(FLAG,'1')}catch(e){}
-      try{document.cookie=FLAG+'=1;max-age=63072000;path=/;SameSite=Lax'}catch(e){}
+      try{sessionStorage.setItem(FLAG,'1')}catch(e){}
     }
     function countUp(el,n){
       if(reduce||n<2){el.textContent=fmt(n);return}
