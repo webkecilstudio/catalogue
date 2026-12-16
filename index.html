@@ -663,7 +663,7 @@ footer{border-top:1px solid var(--line);padding-block:32px 104px;color:var(--mut
   (function(){
     var NS='websitekecil-studio', KEY='visitors', API='https://abacus.jasoncameron.dev/', FLAG='wk-counted';
     var MIN=1; /* tampilkan jumlah jika sudah sebanyak ini */
-    var BASE=0; /* isi dengan angka pengunjung lama jika Anda punya datanya (mis. dari Cloudflare/GA) */
+    var BASE=1000; /* angka awal pengunjung ditampilkan mulai dari 1000 */
     var pills=[].slice.call(document.querySelectorAll('[data-vp]')), pns=[].slice.call(document.querySelectorAll('[data-vn]')), sec=document.getElementById('statistik');
     if(!pns.length)return;
     var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
