@@ -1,0 +1,122 @@
+[
+  {
+    "judul": "Restoran",
+    "kategori": "UMKM",
+    "url": "https://webkecilstudio.github.io/restoran/",
+    "host": "webkecilstudio.github.io/restoran",
+    "tint": "96,200,150",
+    "img": "/images/catalog/01-restoran.jpg"
+  },
+  {
+    "judul": "Florist",
+    "kategori": "UMKM",
+    "url": "https://webkecilstudio.github.io/florist/",
+    "host": "webkecilstudio.github.io/florist",
+    "tint": "246,164,194",
+    "img": "/images/catalog/02-florist.jpg"
+  },
+  {
+    "judul": "Villa Rental",
+    "kategori": "Properti",
+    "url": "https://webkecilstudio.github.io/villa-rental/",
+    "host": "webkecilstudio.github.io/villa-rental",
+    "tint": "242,184,120",
+    "img": "/images/catalog/03-villa-rental.jpg"
+  },
+  {
+    "judul": "Fashion Catalog",
+    "kategori": "Produk",
+    "url": "https://webkecilstudio.github.io/fashion-catalog/",
+    "host": "webkecilstudio.github.io/fashion-catalog",
+    "tint": "156,146,244",
+    "img": "/images/catalog/04-fashion-catalog.jpg"
+  },
+  {
+    "judul": "Laundry Kiloan",
+    "kategori": "UMKM",
+    "url": "https://webkecilstudio.github.io/laundry/",
+    "host": "webkecilstudio.github.io/laundry",
+    "tint": "130,160,250",
+    "img": "/images/catalog/05-laundry-kiloan.jpg"
+  },
+  {
+    "judul": "Gym & Fitness",
+    "kategori": "UMKM",
+    "url": "https://webkecilstudio.github.io/gym-fitness/",
+    "host": "webkecilstudio.github.io/gym-fitness",
+    "tint": "246,134,120",
+    "img": "/images/catalog/06-gym-dan-fitness.jpg"
+  },
+  {
+    "judul": "Kursus Online",
+    "kategori": "Edukasi",
+    "url": "https://webkecilstudio.github.io/course-system/",
+    "host": "webkecilstudio.github.io/course-system",
+    "tint": "96,208,190",
+    "img": "/images/catalog/07-kursus-online.jpg"
+  },
+  {
+    "judul": "Wedding Organizer",
+    "kategori": "UMKM",
+    "url": "https://webkecilstudio.github.io/wedding-event-org/",
+    "host": "webkecilstudio.github.io/wedding-event-org",
+    "tint": "214,170,236",
+    "img": "/images/catalog/08-wedding-organizer.jpg"
+  },
+  {
+    "judul": "Rental Kendaraan",
+    "kategori": "UMKM",
+    "url": "https://webkecilstudio.github.io/rental/",
+    "host": "webkecilstudio.github.io/rental",
+    "tint": "238,208,110",
+    "img": "/images/catalog/09-rental-kendaraan.jpg"
+  },
+  {
+    "judul": "Klinik Dokter Praktik",
+    "kategori": "Personal Brand",
+    "url": "https://webkecilstudio.github.io/clinic-doctor-pratice/",
+    "host": "webkecilstudio.github.io/clinic-doctor-pratice",
+    "tint": "90,196,232",
+    "img": "/images/catalog/10-klinik-dokter-praktik.jpg"
+  },
+  {
+    "judul": "Furniture Kayu Jati",
+    "kategori": "Produk",
+    "url": "https://webkecilstudio.github.io/furniture/",
+    "host": "webkecilstudio.github.io/furniture",
+    "tint": "206,150,100",
+    "img": "/images/catalog/11-furniture-kayu-jati.jpg"
+  },
+  {
+    "judul": "Studio Fotografi",
+    "kategori": "Personal Brand",
+    "url": "https://webkecilstudio.github.io/photography/",
+    "host": "webkecilstudio.github.io/photography",
+    "tint": "214,110,130",
+    "img": "/images/catalog/12-studio-fotografi.jpg"
+  },
+  {
+    "judul": "Bakery & Catering",
+    "kategori": "UMKM",
+    "url": "https://webkecilstudio.github.io/catering-bakery-system/",
+    "host": "webkecilstudio.github.io/catering-bakery-system",
+    "tint": "250,160,80",
+    "img": "/images/catalog/13-bakery-dan-catering.jpg"
+  },
+  {
+    "judul": "Salon Kecantikan",
+    "kategori": "UMKM",
+    "url": "https://webkecilstudio.github.io/beauty-care/",
+    "host": "webkecilstudio.github.io/beauty-care",
+    "tint": "190,120,235",
+    "img": "/images/catalog/14-salon-kecantikan.jpg"
+  },
+  {
+    "judul": "Travel Nusantara",
+    "kategori": "Wisata",
+    "url": "https://webkecilstudio.github.io/jelajah-nusantara/",
+    "host": "webkecilstudio.github.io/jelajah-nusantara",
+    "tint": "90,200,190",
+    "img": "/images/catalog/15-travel-nusantara.jpg"
+  }
+]
