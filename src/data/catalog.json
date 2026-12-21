@@ -8,20 +8,28 @@
     "img": "/images/catalog/islamic-boarding-school.jpg"
   },
   {
-    "judul": "Restoran",
-    "kategori": "UMKM",
-    "url": "https://webkecilstudio.github.io/restoran/",
-    "host": "webkecilstudio.github.io/restoran",
-    "tint": "96,200,150",
-    "img": "/images/catalog/restoran.jpg"
-  },
-  {
     "judul": "Florist",
     "kategori": "UMKM",
     "url": "https://webkecilstudio.github.io/florist/",
     "host": "webkecilstudio.github.io/florist",
     "tint": "246,164,194",
     "img": "/images/catalog/florist.jpg"
+  },
+  {
+    "judul": "Kost Management",
+    "kategori": "Properti",
+    "url": "https://webkecilstudio.github.io/kost-management/",
+    "host": "webkecilstudio.github.io/kost-management",
+    "tint": "246,164,194",
+    "img": "/images/catalog/kost-management.webp"
+  },
+  {
+    "judul": "Restoran",
+    "kategori": "UMKM",
+    "url": "https://webkecilstudio.github.io/restoran/",
+    "host": "webkecilstudio.github.io/restoran",
+    "tint": "96,200,150",
+    "img": "/images/catalog/restoran.jpg"
   },
   {
     "judul": "Villa Rental",
